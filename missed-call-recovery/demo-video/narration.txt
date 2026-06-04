@@ -1,0 +1,11 @@
+Here is the simple version.
+
+When someone calls about a boiler job and you miss it, they get a text straight away asking what they need and where they are.
+
+If they reply, the job is logged and you get a clean message with the issue, postcode, and the next action.
+
+If they do not reply, they get one polite follow-up, so the enquiry has another chance before it goes cold.
+
+And when a quote is sent, you get a reminder to chase it instead of forgetting about it two days later.
+
+No app for you to manage. No extra admin. Just a done-for-you way to stop missed calls and forgotten quotes turning into lost jobs.

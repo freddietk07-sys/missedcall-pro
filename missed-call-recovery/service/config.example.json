@@ -1,0 +1,39 @@
+{
+  "client": {
+    "id": "default",
+    "businessName": "Loughborough Heating Co.",
+    "ownerName": "Business owner",
+    "ownerPhone": "+447700900000",
+    "forwardingPhone": "+447700900001",
+    "twilioNumber": "+447700900002",
+    "serviceArea": "Loughborough"
+  },
+  "server": {
+    "port": 8787,
+    "publicBaseUrl": "https://your-public-webhook-host.example"
+  },
+  "automation": {
+    "followupDelayMinutes": 20,
+    "quoteReminderHours": 48,
+    "dryRun": true,
+    "validateTwilioSignature": false
+  },
+  "integrations": {
+    "airtable": {
+      "enabled": false,
+      "baseId": "",
+      "tableName": "Recovered Leads"
+    },
+    "googleSheets": {
+      "enabled": false,
+      "webhookUrl": ""
+    }
+  },
+  "messages": {
+    "instantSms": "Sorry we missed you. What job do you need help with, and what postcode are you in?",
+    "customerAck": "Thanks. We have logged this and will get back to you shortly.",
+    "noReplyFollowup": "Just checking you still need help. Reply here with the job and postcode and we will pick this up.",
+    "ownerLeadNotification": "New missed-call lead for {{businessName}}: {{customerPhone}}. Message: {{message}}. Postcode: {{postcode}}. Action: call today.",
+    "ownerQuoteReminder": "Quote follow-up reminder for {{businessName}}: {{customerPhone}} was quoted {{hours}}h ago. Check in today."
+  }
+}

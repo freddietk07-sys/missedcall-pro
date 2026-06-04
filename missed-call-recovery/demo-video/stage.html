@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missed Call Demo Video Stage</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 1280px; height: 720px; overflow: hidden; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f7f2; color: #142019; }
+    .frame { width: 1280px; height: 720px; padding: 42px; display: grid; grid-template-columns: 1.03fr 0.97fr; gap: 34px; background: radial-gradient(circle at 15% 10%, #fff 0, #fff 18%, #f5f7f2 52%); }
+    .copy { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 13px; font-weight: 850; letter-spacing: 0; }
+    .mark { width: 42px; height: 42px; border-radius: 8px; background: #116846; color: white; display: grid; place-items: center; font-weight: 900; }
+    .kicker { color: #116846; font-weight: 850; text-transform: uppercase; font-size: 16px; letter-spacing: 0.04em; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 58px; line-height: 0.98; letter-spacing: 0; max-width: 680px; }
+    p { margin: 22px 0 0; max-width: 640px; color: #52605a; font-size: 25px; line-height: 1.32; }
+    .badge { display: inline-flex; width: fit-content; margin-top: 24px; border-radius: 999px; background: #e4f4eb; color: #116846; border: 1px solid #9ed7ba; padding: 11px 15px; font-weight: 850; font-size: 18px; }
+    .fine { color: #6a746e; font-size: 15px; line-height: 1.35; max-width: 590px; }
+    .visual { display: grid; grid-template-rows: auto 1fr; gap: 18px; min-width: 0; }
+    .side { border: 1px solid #d9dfda; border-radius: 8px; background: white; box-shadow: 0 18px 50px rgba(20,32,25,0.12); padding: 18px; }
+    .side h2 { margin: 0 0 14px; font-size: 21px; letter-spacing: 0; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .metric { min-height: 86px; border: 1px solid #d9dfda; border-radius: 8px; padding: 12px; background: #fbfcfa; display: flex; flex-direction: column; justify-content: space-between; }
+    .metric span { color: #5f6a64; font-size: 13px; line-height: 1.2; }
+    .metric strong { font-size: 24px; line-height: 1; letter-spacing: 0; }
+    .phone-wrap { display: grid; place-items: center; min-height: 0; }
+    .phone { width: 382px; height: 460px; border-radius: 28px; padding: 12px; background: #0f1512; box-shadow: 0 24px 48px rgba(0,0,0,0.2); color: #142019; }
+    .phone::after { content: ""; display: block; clear: both; }
+    .phone-top { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 13px; border-radius: 18px 18px 0 0; border-bottom: 1px solid #d9dfda; background: #f8faf6; color: #5f6a64; font-size: 13px; }
+    .call-card, .owner-card { margin: 14px; border: 1px solid #d9dfda; border-radius: 8px; background: white; overflow: hidden; }
+    .call-card { display: flex; align-items: center; gap: 10px; padding: 14px; }
+    .avatar { width: 42px; height: 42px; border-radius: 999px; background: #fff2d9; color: #9a5b00; display: grid; place-items: center; font-weight: 900; }
+    small { display: block; color: #5f6a64; font-size: 12px; margin-top: 4px; line-height: 1.25; }
+    .missed { margin: 0 14px 14px; color: #b42318; background: #ffe7e3; border-radius: 8px; padding: 10px; font-size: 14px; font-weight: 850; }
+    .messages { display: flex; flex-direction: column; gap: 9px; padding: 0 14px 14px; }
+    .bubble { max-width: 88%; border-radius: 13px; padding: 10px 11px; font-size: 14px; line-height: 1.32; }
+    .bubble.out { align-self: flex-end; color: white; background: #116846; border-bottom-right-radius: 4px; }
+    .bubble.in { align-self: flex-start; background: white; border: 1px solid #d9dfda; border-bottom-left-radius: 4px; }
+    .owner-card { margin-top: 34px; }
+    .owner-title { background: #116846; color: white; padding: 12px; font-size: 13px; font-weight: 900; }
+    .owner-card > div:not(.owner-title) { padding: 13px; border-bottom: 1px solid #d9dfda; }
+    .owner-card > div:last-child { border-bottom: 0; }
+    .lead-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lead-row span { border-radius: 999px; background: #e7f1fa; color: #265f8d; padding: 6px 9px; font-size: 13px; font-weight: 850; }
+    .owner-card .action { background: #fff2d9; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const scenes = [{"title":"Stop losing missed jobs","kicker":"For heating and boiler businesses","body":"When a call is missed, the customer gets a helpful text straight away.","badge":"Simple missed-call recovery","phone":"missed","sideTitle":"The problem","metrics":[["Missed call","Instant"],["Customer","Still warm"],["Admin","None"]],"seconds":7},{"title":"They reply by text","kicker":"Customer","body":"They send the job, postcode, and urgency in their own words.","badge":"No forms. No app.","phone":"reply","sideTitle":"Captured from the reply","metrics":[["Issue","No hot water"],["Postcode","LE11"],["Urgency","Call today"]],"seconds":8},{"title":"You get the next action","kicker":"Business owner","body":"The owner gets a clean summary, so they know who to call and why.","badge":"New lead recovered","phone":"owner","sideTitle":"Owner notification","metrics":[["Customer","Sarah"],["Job","Boiler issue"],["Action","Call today"]],"seconds":8},{"title":"If they do not reply","kicker":"Follow-up","body":"One polite nudge gives the enquiry another chance before it goes cold.","badge":"Follow-up handled","phone":"follow","sideTitle":"No-reply safety net","metrics":[["No reply","Nudge"],["Reply","Logged"],["Owner","Notified"]],"seconds":8},{"title":"Quotes get chased too","kicker":"Quote reminders","body":"If a quote is sent, the system reminds you to follow up at the right time.","badge":"48-hour reminder","phone":"quote","sideTitle":"After the visit","metrics":[["Quote sent","Tracked"],["Reminder","48 hours"],["Lost jobs","Reduced"]],"seconds":8},{"title":"Done for you","kicker":"Founder offer","body":"A practical setup for local heating businesses that want fewer enquiries slipping away.","badge":"£99 setup + first month","phone":"roi","sideTitle":"Why it matters","metrics":[["Setup","Done"],["Owner effort","Low"],["Monthly","£179"]],"seconds":7}];
+    const phones = {"missed":"<div class=\"phone\">\n    <div class=\"phone-top\"><span>Customer</span><span>10:23</span></div>\n    <div class=\"call-card\">\n      <div class=\"avatar\">SM</div>\n      <div><strong>Sarah Mitchell</strong><small>Missed call to Loughborough Heating Co.</small></div>\n    </div>\n    <div class=\"missed\">Call not answered</div>\n    <div class=\"messages\"></div>\n  </div>","sms":"<div class=\"phone\">\n    <div class=\"phone-top\"><span>Customer</span><span>10:23</span></div>\n    <div class=\"call-card\">\n      <div class=\"avatar\">SM</div>\n      <div><strong>Sarah Mitchell</strong><small>Missed call to Loughborough Heating Co.</small></div>\n    </div>\n    <div class=\"missed\">Call not answered</div>\n    <div class=\"messages\"><div class=\"bubble out\">Sorry we missed you. What job do you need help with, and what postcode are you in?</div></div>\n  </div>","reply":"<div class=\"phone\">\n    <div class=\"phone-top\"><span>Customer</span><span>10:23</span></div>\n    <div class=\"call-card\">\n      <div class=\"avatar\">SM</div>\n      <div><strong>Sarah Mitchell</strong><small>Missed call to Loughborough Heating Co.</small></div>\n    </div>\n    <div class=\"missed\">Call not answered</div>\n    <div class=\"messages\"><div class=\"bubble out\">Sorry we missed you. What job do you need help with, and what postcode are you in?</div><div class=\"bubble in\">Hi, our boiler has stopped working. No heating or hot water. We are in LE11.</div><div class=\"bubble out\">Thanks Sarah. We have logged this and will get back to you shortly.</div></div>\n  </div>","owner":"<div class=\"phone owner-phone\">\n      <div class=\"phone-top\"><span>Business owner</span><span>10:24</span></div>\n      <div class=\"owner-card\">\n        <div class=\"owner-title\">NEW MISSED CALL RECOVERED</div>\n        <div class=\"lead-row\"><strong>Sarah Mitchell</strong><span>LE11</span></div>\n        <div><small>Issue</small><strong>No heating or hot water</strong></div>\n        <div class=\"action\"><small>Recommended action</small><strong>Call today</strong></div>\n        <div><small>Quote follow-up</small><strong>Reminder set for 48 hours</strong></div>\n      </div>\n    </div>","follow":"<div class=\"phone\">\n    <div class=\"phone-top\"><span>Customer</span><span>10:23</span></div>\n    <div class=\"call-card\">\n      <div class=\"avatar\">SM</div>\n      <div><strong>Sarah Mitchell</strong><small>Missed call to Loughborough Heating Co.</small></div>\n    </div>\n    <div class=\"missed\">Call not answered</div>\n    <div class=\"messages\"><div class=\"bubble out\">Sorry we missed you. What job do you need help with, and what postcode are you in?</div><div class=\"bubble out\">Just checking you still need help with the boiler issue. Reply here and we will get this picked up.</div><div class=\"bubble in\">Yes please. Still no heating. LE11.</div></div>\n  </div>","quote":"<div class=\"phone owner-phone\">\n      <div class=\"phone-top\"><span>Business owner</span><span>Friday</span></div>\n      <div class=\"owner-card\">\n        <div class=\"owner-title\">QUOTE FOLLOW-UP REMINDER</div>\n        <div class=\"lead-row\"><strong>Sarah Mitchell</strong><span>48h</span></div>\n        <div><small>Quote status</small><strong>Sent two days ago</strong></div>\n        <div class=\"action\"><small>Recommended action</small><strong>Check in today</strong></div>\n        <div><small>Outcome</small><strong>Quote does not go cold</strong></div>\n      </div>\n    </div>","roi":"<div class=\"phone owner-phone\">\n      <div class=\"phone-top\"><span>Business owner</span><span>Friday</span></div>\n      <div class=\"owner-card\">\n        <div class=\"owner-title\">POTENTIAL MONTHLY IMPACT</div>\n        <div class=\"lead-row\"><strong>Recovered work</strong><span>£4.5k</span></div>\n        <div><small>Missed calls</small><strong>15 per month</strong></div>\n        <div class=\"action\"><small>Recovered enquiries</small><strong>6 example leads</strong></div>\n        <div><small>Founder offer</small><strong>£99 setup + first month</strong></div>\n      </div>\n    </div>"};
+    const index = Number(new URLSearchParams(location.search).get("scene") || 0);
+    const scene = scenes[index] || scenes[0];
+    document.getElementById("app").innerHTML = `
+      <section class="frame">
+        <div class="copy">
+          <div class="brand"><div class="mark">MC</div><div>Missed Call & Quote Recovery</div></div>
+          <div>
+            <div class="kicker">${scene.kicker}</div>
+            <h1>${scene.title}</h1>
+            <p>${scene.body}</p>
+            <div class="badge">${scene.badge}</div>
+          </div>
+          <div class="fine">Example figures only. Actual results depend on call volume, job type, response speed, and close rate.</div>
+        </div>
+        <div class="visual">
+          <div class="side">
+            <h2>${scene.sideTitle}</h2>
+            <div class="metrics">${scene.metrics.map(([label, value]) => `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`).join("")}</div>
+          </div>
+          <div class="phone-wrap">${phones[scene.phone]}</div>
+        </div>
+      </section>`;
+  </script>
+</body>
+</html>

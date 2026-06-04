@@ -1,0 +1,13 @@
+file '/Users/tk/.openclaw/workspace/missed-call-recovery/demo-video/frames/scene-00.png'
+duration 6.002
+file '/Users/tk/.openclaw/workspace/missed-call-recovery/demo-video/frames/scene-01.png'
+duration 6.859
+file '/Users/tk/.openclaw/workspace/missed-call-recovery/demo-video/frames/scene-02.png'
+duration 6.859
+file '/Users/tk/.openclaw/workspace/missed-call-recovery/demo-video/frames/scene-03.png'
+duration 6.859
+file '/Users/tk/.openclaw/workspace/missed-call-recovery/demo-video/frames/scene-04.png'
+duration 6.859
+file '/Users/tk/.openclaw/workspace/missed-call-recovery/demo-video/frames/scene-05.png'
+duration 6.002
+file '/Users/tk/.openclaw/workspace/missed-call-recovery/demo-video/frames/scene-05.png'

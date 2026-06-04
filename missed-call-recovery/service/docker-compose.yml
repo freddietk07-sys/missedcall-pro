@@ -1,0 +1,11 @@
+services:
+  missed-call-recovery:
+    build:
+      context: ../..
+      dockerfile: missed-call-recovery/service/Dockerfile
+    ports:
+      - "8787:8787"
+    env_file:
+      - ../../.env
+    volumes:
+      - ./data:/app/missed-call-recovery/service/data

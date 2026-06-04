@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:06,002
+Stop losing missed jobs. When a call is missed, the customer gets a helpful text straight away.
+
+2
+00:00:06,002 --> 00:00:12,861
+They reply by text. They send the job, postcode, and urgency in their own words.
+
+3
+00:00:12,861 --> 00:00:19,720
+You get the next action. The owner gets a clean summary, so they know who to call and why.
+
+4
+00:00:19,720 --> 00:00:26,579
+If they do not reply. One polite nudge gives the enquiry another chance before it goes cold.
+
+5
+00:00:26,579 --> 00:00:33,438
+Quotes get chased too. If a quote is sent, the system reminds you to follow up at the right time.
+
+6
+00:00:33,438 --> 00:00:39,440
+Done for you. A practical setup for local heating businesses that want fewer enquiries slipping away.

@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missed Call & Quote Recovery Demo</title>
+  <style>
+    :root {
+      --ink: #142019;
+      --muted: #5f6a64;
+      --line: #d9dfda;
+      --page: #f5f7f2;
+      --panel: #ffffff;
+      --green: #116846;
+      --green-2: #e4f4eb;
+      --amber: #9a5b00;
+      --amber-2: #fff2d9;
+      --red: #b42318;
+      --red-2: #ffe7e3;
+      --blue: #265f8d;
+      --blue-2: #e7f1fa;
+      --shadow: 0 18px 50px rgba(20, 32, 25, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--page);
+      color: var(--ink);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 247, 242, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      flex: 0 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 18px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      min-height: 38px;
+      border-radius: 8px;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: #aab5ad;
+    }
+
+    .btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      font-weight: 750;
+    }
+
+    .btn.active {
+      background: var(--green-2);
+      border-color: #97d5b7;
+      color: var(--green);
+      font-weight: 750;
+    }
+
+    main {
+      padding: 22px 0 34px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .headline,
+    .impact,
+    .panel,
+    .compare-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .headline {
+      padding: 26px;
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .headline h2 {
+      font-size: clamp(30px, 4.2vw, 54px);
+      line-height: 0.98;
+      max-width: 760px;
+      letter-spacing: 0;
+    }
+
+    .headline p {
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .proof-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .proof {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      padding: 8px 11px;
+      font-size: 13px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .impact {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .impact h3 {
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .impact-box {
+      min-height: 88px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .impact-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .impact-box strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+      margin-top: 9px;
+    }
+
+    .impact-box.money {
+      grid-column: 1 / -1;
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .impact-box.money span {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .impact-box.money strong {
+      font-size: 42px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .left,
+    .right {
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel h3 {
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--blue);
+      background: var(--blue-2);
+      white-space: nowrap;
+    }
+
+    .scenario {
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .scenario-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .scenario-note {
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--amber-2);
+      color: #4d3100;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .workflow {
+      display: grid;
+      gap: 9px;
+      padding: 14px 16px 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: center;
+      gap: 11px;
+      min-height: 58px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      opacity: 0.42;
+    }
+
+    .step.active,
+    .step.done {
+      opacity: 1;
+    }
+
+    .step.done {
+      background: var(--green-2);
+      border-color: #a5dabc;
+    }
+
+    .num {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #eef2ef;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+    }
+
+    .step.done .num {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .step span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .phone-grid {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .phone {
+      border-radius: 24px;
+      padding: 10px;
+      background: #0f1512;
+      min-height: 476px;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+    }
+
+    .screen {
+      min-height: 454px;
+      height: 100%;
+      border-radius: 16px;
+      background: #f8faf6;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .phone-head {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .call-card,
+    .owner-card {
+      margin: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .caller {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--amber-2);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      flex: 0 0 auto;
+    }
+
+    .name {
+      font-weight: 850;
+      line-height: 1.12;
+    }
+
+    .detail {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .missed {
+      margin: 0 14px 14px;
+      border-radius: 8px;
+      color: var(--red);
+      background: var(--red-2);
+      padding: 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .messages {
+      padding: 0 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bubble {
+      display: none;
+      max-width: 88%;
+      border-radius: 13px;
+      padding: 10px 11px;
+      font-size: 13px;
+      line-height: 1.35;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .bubble.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bubble.out {
+      align-self: flex-end;
+      color: #fff;
+      background: var(--green);
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble.in {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+    }
+
+    .composer {
+      padding: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fake-input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 0 11px;
+      color: var(--muted);
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .send {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+    }
+
+    .owner-card {
+      opacity: 0.22;
+      transform: translateY(5px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .owner-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .owner-title {
+      background: var(--green);
+      color: #fff;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .lead-name {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .postcode {
+      border-radius: 999px;
+      background: var(--blue-2);
+      color: var(--blue);
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .owner-section {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .owner-section:last-child {
+      border-bottom: 0;
+    }
+
+    .owner-section span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .owner-section strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .owner-section.action {
+      background: var(--amber-2);
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .compare-card {
+      padding: 16px;
+      box-shadow: none;
+    }
+
+    .compare-card.bad {
+      border-color: #f0b8b2;
+      background: #fff8f7;
+    }
+
+    .compare-card.good {
+      border-color: #a5dabc;
+      background: #f3fbf6;
+    }
+
+    .compare-card h3 {
+      font-size: 16px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .compare-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .compare-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .compare-card li::before {
+      content: "x";
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--red-2);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 850;
+      flex: 0 0 auto;
+    }
+
+    .compare-card.good li::before {
+      content: "✓";
+      background: var(--green);
+      color: #fff;
+    }
+
+    .revenue-card {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .revenue-card h4 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .revenue-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .revenue-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      min-height: 78px;
+    }
+
+    .revenue-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .revenue-item strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .revenue-total {
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--green);
+      color: #fff;
+    }
+
+    .revenue-total span {
+      display: block;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .revenue-total strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .grid,
+      .compare {
+        grid-template-columns: 1fr;
+      }
+
+      .headline h2 {
+        font-size: 40px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        padding: 0 12px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .btn {
+        flex: 1 1 0;
+        padding: 0 10px;
+      }
+
+      .headline {
+        padding: 20px;
+      }
+
+      .headline h2 {
+        font-size: 34px;
+      }
+
+      .headline p {
+        font-size: 16px;
+      }
+
+      .impact-grid,
+      .phone-grid,
+      .scenario-controls,
+      .revenue-list {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .status {
+        grid-column: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">MC</div>
+          <div>
+            <h1>Missed Call & Quote Recovery</h1>
+            <p class="sub">For heating, gas, and boiler businesses.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn active" id="scenarioA" type="button">Scenario A</button>
+          <button class="btn" id="scenarioB" type="button">Scenario B</button>
+          <button class="btn primary" id="runBtn" type="button">Run Demo</button>
+          <button class="btn" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div class="headline">
+          <h2>Recover missed enquiries before they call another engineer.</h2>
+          <p>No app. No extra admin. Customers receive an instant text when you miss a call and you receive a clean lead summary.</p>
+          <div class="proof-row">
+            <span class="proof">Built for busy engineers</span>
+            <span class="proof">Setup done for you</span>
+            <span class="proof">Founder price available</span>
+          </div>
+        </div>
+
+        <div class="impact">
+          <h3>Example monthly impact</h3>
+          <div class="impact-grid">
+            <div class="impact-box">
+              <span>Missed calls</span>
+              <strong>15</strong>
+            </div>
+            <div class="impact-box">
+              <span>Recovered enquiries</span>
+              <strong>6</strong>
+            </div>
+            <div class="impact-box">
+              <span>Average job value</span>
+              <strong>£750</strong>
+            </div>
+            <div class="impact-box">
+              <span>Follow-up reminders</span>
+              <strong>48h</strong>
+            </div>
+            <div class="impact-box money">
+              <span>Potential revenue recovered</span>
+              <strong>£4,500</strong>
+            </div>
+          </div>
+          <p class="small">Example figures only. Actual results depend on call volume, job type, response speed, and close rate.</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="left">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Choose The Objection</h3>
+              <span class="pill" id="scenarioPill">Customer replies</span>
+            </div>
+            <div class="scenario">
+              <div class="scenario-controls">
+                <button class="btn active" id="scenarioA2" type="button">A: Replies straight away</button>
+                <button class="btn" id="scenarioB2" type="button">B: Needs a follow-up</button>
+              </div>
+              <div class="scenario-note" id="scenarioNote">Shows the ideal case: the customer replies immediately and becomes a clean lead.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>What Happens</h3>
+              <span class="pill" id="stagePill">Ready</span>
+            </div>
+            <div class="workflow">
+              <div class="step" data-step="1">
+                <div class="num">1</div>
+                <div>
+                  <strong>Missed boiler enquiry</strong>
+                  <span>Customer calls while the engineer is on a job.</span>
+                </div>
+                <div class="status">waiting</div>
+              </div>
+              <div class="step" data-step="2">
+                <div class="num">2</div>
+                <div>
+                  <strong>Instant text sent</strong>
+                  <span>The customer gets a reply before calling someone else.</span>
+                </div>
+                <div class="status">waiting</div>
+              </div>
+              <div class="step" data-step="3">
+                <div class="num">3</div>
+                <div>
+                  <strong id="step3Title">Customer replies</strong>
+                  <span id="step3Copy">Issue, postcode, and urgency are captured.</span>
+                </div>
+                <div class="status">waiting</div>
+              </div>
+              <div class="step" data-step="4">
+                <div class="num">4</div>
+                <div>
+                  <strong>Owner gets the job summary</strong>
+                  <span>Clear next action without checking missed calls and voicemails.</span>
+                </div>
+                <div class="status">waiting</div>
+              </div>
+              <div class="step" data-step="5">
+                <div class="num">5</div>
+                <div>
+                  <strong>Quote follow-up is not forgotten</strong>
+                  <span>Reminder set after 48 hours if a quote is sent.</span>
+                </div>
+                <div class="status">waiting</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare">
+            <div class="compare-card bad">
+              <h3>Without recovery</h3>
+              <ul>
+                <li><span>Missed call</span></li>
+                <li><span>Customer calls competitor</span></li>
+                <li><span>Lead lost</span></li>
+              </ul>
+            </div>
+            <div class="compare-card good">
+              <h3>With recovery</h3>
+              <ul>
+                <li><span>Missed call</span></li>
+                <li><span>Instant text</span></li>
+                <li><span>Lead captured</span></li>
+                <li><span>Owner notified</span></li>
+                <li><span>Follow-up reminder</span></li>
+                <li><span>Better chance of winning job</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Demo Job</h3>
+              <span class="pill" id="finalPill">Ready</span>
+            </div>
+            <div class="phone-grid">
+              <div class="phone">
+                <div class="screen">
+                  <div class="phone-head">
+                    <span>Customer</span>
+                    <span>10:23</span>
+                  </div>
+                  <div>
+                    <div class="call-card">
+                      <div class="caller">
+                        <div class="avatar">SM</div>
+                        <div>
+                          <div class="name">Sarah Mitchell</div>
+                          <div class="detail">Missed call to Loughborough Heating Co.</div>
+                        </div>
+                      </div>
+                      <div class="missed">Call not answered</div>
+                    </div>
+                    <div class="messages">
+                      <div class="bubble out" data-bubble="sms1">Sorry we missed you. What job do you need help with, and what postcode are you in?</div>
+                      <div class="bubble in" data-bubble="reply1">Hi, our boiler has stopped working. No heating or hot water. We are in LE11.</div>
+                      <div class="bubble out" data-bubble="sms2">Thanks Sarah. We have logged this and will get back to you shortly.</div>
+                      <div class="bubble out" data-bubble="follow">Just checking you still need help with the boiler issue. Reply here and we will get this picked up.</div>
+                      <div class="bubble in" data-bubble="reply2">Yes please. Still no heating. LE11.</div>
+                    </div>
+                  </div>
+                  <div class="composer">
+                    <div class="fake-input">Message</div>
+                    <button class="send" type="button">›</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone">
+                <div class="screen">
+                  <div class="phone-head">
+                    <span>Business owner</span>
+                    <span>10:24</span>
+                  </div>
+                  <div>
+                    <div class="owner-card" id="ownerCard">
+                      <div class="owner-title">NEW MISSED CALL RECOVERED</div>
+                      <div class="lead-name">
+                        <div>
+                          <div class="name">Sarah Mitchell</div>
+                          <div class="detail">Missed call enquiry</div>
+                        </div>
+                        <div class="postcode">LE11</div>
+                      </div>
+                      <div class="owner-section">
+                        <span>Issue</span>
+                        <strong>No heating or hot water</strong>
+                      </div>
+                      <div class="owner-section action">
+                        <span>Recommended action</span>
+                        <strong>Call today</strong>
+                      </div>
+                      <div class="owner-section">
+                        <span>Quote follow-up</span>
+                        <strong>Reminder set for 48 hours</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="composer">
+                    <div class="fake-input">Owner notification</div>
+                    <button class="send" type="button">›</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Potential Revenue Recovered</h3>
+              <span class="pill">Example</span>
+            </div>
+            <div class="revenue-card">
+              <h4>Example Monthly Impact</h4>
+              <div class="revenue-list">
+                <div class="revenue-item">
+                  <span>Missed calls</span>
+                  <strong>15</strong>
+                </div>
+                <div class="revenue-item">
+                  <span>Recovered enquiries</span>
+                  <strong>6</strong>
+                </div>
+                <div class="revenue-item">
+                  <span>Average job value</span>
+                  <strong>£750</strong>
+                </div>
+                <div class="revenue-item">
+                  <span>Less admin</span>
+                  <strong>Clean summary</strong>
+                </div>
+              </div>
+              <div class="revenue-total">
+                <span>Potential revenue recovered</span>
+                <strong>£4,500</strong>
+              </div>
+              <p class="small">Example figures only. Actual results depend on call volume, job type, response speed, and close rate.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const steps = [...document.querySelectorAll(".step")];
+    const bubbles = [...document.querySelectorAll(".bubble")];
+    const ownerCard = document.getElementById("ownerCard");
+    const runBtn = document.getElementById("runBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const stagePill = document.getElementById("stagePill");
+    const finalPill = document.getElementById("finalPill");
+    const scenarioPill = document.getElementById("scenarioPill");
+    const scenarioNote = document.getElementById("scenarioNote");
+    const step3Title = document.getElementById("step3Title");
+    const step3Copy = document.getElementById("step3Copy");
+    const buttonsA = [document.getElementById("scenarioA"), document.getElementById("scenarioA2")];
+    const buttonsB = [document.getElementById("scenarioB"), document.getElementById("scenarioB2")];
+    let scenario = "A";
+    let timers = [];
+
+    function clearTimers() {
+      timers.forEach(window.clearTimeout);
+      timers = [];
+    }
+
+    function schedule(delay, fn) {
+      timers.push(window.setTimeout(fn, delay));
+    }
+
+    function setStep(index, state) {
+      const step = steps[index - 1];
+      step.classList.toggle("active", state === "active");
+      step.classList.toggle("done", state === "done");
+      step.querySelector(".status").textContent = state === "done" ? "done" : state === "active" ? "running" : "waiting";
+    }
+
+    function setScenario(next) {
+      scenario = next;
+      buttonsA.forEach((button) => button.classList.toggle("active", scenario === "A"));
+      buttonsB.forEach((button) => button.classList.toggle("active", scenario === "B"));
+      scenarioPill.textContent = scenario === "A" ? "Customer replies" : "Follow-up saves it";
+      scenarioNote.textContent = scenario === "A"
+        ? "Shows the ideal case: the customer replies immediately and becomes a clean lead."
+        : "Handles the objection: if they do not text back, one polite follow-up gives you another chance.";
+      step3Title.textContent = scenario === "A" ? "Customer replies" : "Polite follow-up sent";
+      step3Copy.textContent = scenario === "A"
+        ? "Issue, postcode, and urgency are captured."
+        : "The customer still gets a nudge before the enquiry goes cold.";
+      resetDemo(false);
+    }
+
+    function resetDemo(keepScenario = true) {
+      clearTimers();
+      steps.forEach((_, index) => setStep(index + 1, "waiting"));
+      bubbles.forEach((bubble) => bubble.classList.remove("visible"));
+      ownerCard.classList.remove("visible");
+      stagePill.textContent = "Ready";
+      finalPill.textContent = "Ready";
+      runBtn.disabled = false;
+      runBtn.textContent = "Run Demo";
+      if (!keepScenario) {
+        finalPill.textContent = scenario === "A" ? "Ready" : "Ready";
+      }
+    }
+
+    function completeStep(index, label) {
+      setStep(index, "done");
+      stagePill.textContent = label;
+    }
+
+    function runDemo() {
+      resetDemo();
+      runBtn.disabled = true;
+      runBtn.textContent = "Running";
+
+      schedule(150, () => {
+        setStep(1, "active");
+        stagePill.textContent = "Missed call";
+      });
+
+      schedule(850, () => {
+        completeStep(1, "Text sent");
+        setStep(2, "active");
+        document.querySelector('[data-bubble="sms1"]').classList.add("visible");
+      });
+
+      if (scenario === "A") {
+        schedule(1700, () => {
+          completeStep(2, "Customer replied");
+          setStep(3, "active");
+          document.querySelector('[data-bubble="reply1"]').classList.add("visible");
+        });
+        schedule(2500, () => {
+          completeStep(3, "Lead saved");
+          setStep(4, "active");
+          document.querySelector('[data-bubble="sms2"]').classList.add("visible");
+          ownerCard.classList.add("visible");
+        });
+      } else {
+        schedule(1700, () => {
+          completeStep(2, "No reply yet");
+          setStep(3, "active");
+        });
+        schedule(2600, () => {
+          document.querySelector('[data-bubble="follow"]').classList.add("visible");
+          stagePill.textContent = "Follow-up sent";
+        });
+        schedule(3600, () => {
+          document.querySelector('[data-bubble="reply2"]').classList.add("visible");
+          completeStep(3, "Lead saved");
+          setStep(4, "active");
+          ownerCard.classList.add("visible");
+        });
+      }
+
+      const offset = scenario === "A" ? 3400 : 4500;
+
+      schedule(offset, () => {
+        completeStep(4, "Owner notified");
+        setStep(5, "active");
+      });
+
+      schedule(offset + 900, () => {
+        completeStep(5, "Lead Saved");
+        finalPill.textContent = "Potentially Lost Enquiry Recovered";
+        runBtn.disabled = false;
+        runBtn.textContent = "Run Again";
+      });
+    }
+
+    buttonsA.forEach((button) => button.addEventListener("click", () => setScenario("A")));
+    buttonsB.forEach((button) => button.addEventListener("click", () => setScenario("B")));
+    runBtn.addEventListener("click", runDemo);
+    resetBtn.addEventListener("click", () => resetDemo());
+    setScenario(new URLSearchParams(window.location.search).get("scenario") === "b" ? "B" : "A");
+
+    if (new URLSearchParams(window.location.search).get("autorun") === "1") {
+      window.setTimeout(runDemo, 300);
+    }
+  </script>
+</body>
+</html>

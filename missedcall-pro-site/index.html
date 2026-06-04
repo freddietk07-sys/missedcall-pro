@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MissedCall Pro | Missed-call recovery for local businesses</title>
+  <meta name="description" content="MissedCall Pro helps local businesses recover missed calls with instant SMS follow-up, lead capture, and simple ROI reporting.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #15211b;
+      background: #f6f7f4;
+    }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header { border-bottom: 1px solid #dce4de; background: #fff; }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #116846;
+      color: #fff;
+      font-weight: 900;
+    }
+    .brand strong { display: block; font-size: 18px; }
+    .brand span { display: block; color: #627067; font-size: 13px; }
+    .btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 0 16px;
+      background: #116846;
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #116846;
+    }
+    .btn.secondary { background: transparent; color: #116846; }
+    main { padding: 32px 0 40px; }
+    .hero {
+      min-height: calc(100vh - 150px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      width: fit-content;
+      border: 1px solid #bfd3c7;
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: #116846;
+      background: #ebf6ef;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      max-width: 760px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 650px;
+      font-size: 20px;
+      line-height: 1.55;
+      color: #435048;
+      margin: 0 0 22px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .proof { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; color: #536158; }
+    .proof span { padding: 8px 10px; border: 1px solid #d7e0da; border-radius: 8px; background: #fff; }
+    .phone {
+      border: 1px solid #dce4de;
+      border-radius: 8px;
+      background: #fff;
+      padding: 18px;
+      box-shadow: 0 16px 45px rgba(21, 33, 27, 0.08);
+    }
+    .product-shot {
+      width: 100%;
+      display: block;
+      border: 1px solid #dce4de;
+      border-radius: 8px;
+      margin: 0 0 14px;
+      background: #f6f7f4;
+    }
+    .phone h2 { margin: 0 0 12px; font-size: 18px; }
+    .message { border-radius: 8px; padding: 12px; margin: 10px 0; line-height: 1.45; }
+    .message.customer { background: #eef2f7; }
+    .message.system { background: #e5f4eb; border: 1px solid #b9dec9; }
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .metric { border: 1px solid #e0e7e2; border-radius: 8px; padding: 12px; background: #fbfcfa; }
+    .metric span { display: block; color: #627067; font-size: 13px; }
+    .metric strong { display: block; margin-top: 5px; font-size: 23px; }
+    section.band { padding: 34px 0; border-top: 1px solid #dce4de; }
+    .section-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 16px; }
+    .section-head h2 { margin: 0; font-size: 30px; }
+    .section-head p { margin: 0; color: #536158; max-width: 520px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card { border: 1px solid #dce4de; border-radius: 8px; background: #fff; padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: #536158; line-height: 1.5; }
+    .price strong { font-size: 36px; display: block; margin: 8px 0; }
+    footer { border-top: 1px solid #dce4de; padding: 24px 0; color: #627067; background: #fff; }
+    @media (max-width: 860px) {
+      .topbar { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding: 18px 0 28px; }
+      h1 { font-size: 44px; }
+      .lead { font-size: 17px; }
+      .actions, .actions .btn { width: 100%; }
+      .grid, .metrics { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">MC</div>
+          <div>
+            <strong>MissedCall Pro</strong>
+            <span>Missed-call recovery for local businesses</span>
+          </div>
+        </div>
+        <a class="btn secondary" href="mailto:hello@missedcallpro.co.uk">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Done-for-you call recovery</div>
+          <h1>MissedCall Pro helps businesses recover missed calls before they become lost customers.</h1>
+          <p class="lead">When a call is missed, the customer gets a helpful SMS, replies are captured as leads, and the owner can see the value recovered each month.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:hello@missedcallpro.co.uk?subject=MissedCall Pro%20demo">Request a demo</a>
+            <a class="btn secondary" href="#pricing">View pricing</a>
+          </div>
+          <div class="proof">
+            <span>No customer app</span>
+            <span>SMS follow-up</span>
+            <span>Lead capture</span>
+            <span>ROI reporting</span>
+          </div>
+        </div>
+
+        <aside class="phone" aria-label="Example MissedCall Pro workflow">
+          <img class="product-shot" src="missedcall-pro-dashboard.png" alt="MissedCall Pro missed-call recovery dashboard demo">
+          <h2>Recovered lead example</h2>
+          <div class="message customer">Missed call from customer: boiler not firing, LE11, wants a call today.</div>
+          <div class="message system">MissedCall Pro SMS sent: Sorry we missed you. Reply with the job and postcode and we will get back to you.</div>
+          <div class="message customer">No hot water. LE11 3AB. Can someone call today?</div>
+          <div class="metrics">
+            <div class="metric"><span>Response</span><strong>Instant</strong></div>
+            <div class="metric"><span>Status</span><strong>Logged</strong></div>
+            <div class="metric"><span>Avg value</span><strong>£750</strong></div>
+            <div class="metric"><span>Owner action</span><strong>Call back</strong></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>A practical recovery workflow for businesses that miss calls while serving other customers.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>1. Missed call detected</h3><p>The business keeps its normal phone setup. MissedCall Pro is connected through a Twilio number or forwarding flow.</p></div>
+          <div class="card"><h3>2. Customer gets a text</h3><p>The caller receives a helpful SMS asking for the job details, postcode, and urgency.</p></div>
+          <div class="card"><h3>3. Lead is captured</h3><p>The owner gets a clean summary and monthly reporting shows missed calls, replies, and estimated value recovered.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple packages</h2>
+          <p>Built as a managed service, not another dashboard the owner has to learn.</p>
+        </div>
+        <div class="grid">
+          <div class="card price"><h3>Starter</h3><strong>£49/mo</strong><p>Missed-call SMS recovery, lead logging, and weekly reporting for low-volume businesses.</p></div>
+          <div class="card price"><h3>Core</h3><strong>£99/mo</strong><p>Owner SMS notifications, no-reply follow-up, quote reminders, and monthly performance reports.</p></div>
+          <div class="card price"><h3>Growth</h3><strong>£199/mo</strong><p>Multi-number setup, custom message copy, priority support, and monthly ROI review.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">MissedCall Pro helps local businesses recover missed calls with automated SMS follow-up and lead reporting.</div>
+  </footer>
+</body>
+</html>
